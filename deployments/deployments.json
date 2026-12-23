@@ -1,0 +1,14 @@
+{
+  "deployments": [
+    {
+      "id": "beta-2",
+      "entryPoint": "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+      "leanSphincsVerifier": "0x82fB586b2695E2B3EB63630Be00D2C33313b3bed",
+      "ecdsaValidator": "0x679F03F03F60763e695ee3DD84FfA8E30C00641D",
+      "leanSphincsValidator": "0x58D30131bDBE262a604A7f37b8d24d344Ed59087",
+      "hybridValidator": "0x261f962927BA62Cb63Ec1b3e4bA1d0aD13910F12",
+      "implementation": "0xd72888D62Ca85D767D1d2511f0C5683cF8059E0e",
+      "factory": "0xfa9B0bd466e22B15D18265C9d8050E9af6aBDAc3"
+    }
+  ]
+}

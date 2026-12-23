@@ -1,0 +1,18 @@
+# Compiler files
+cache/
+out/
+
+# Commonly ignored directories
+.logs/
+.ignore/
+
+# Forge's deployment logs: deployments/deployments.json is the record
+broadcast/
+
+# Docs (forge doc output)
+docs/
+
+# Dotenv file
+.env
+.env.*
+!.env.example

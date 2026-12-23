@@ -1,0 +1,40 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+# Keep the compiler settings AND the remappings below exactly: the contracts are deployed at CREATE2 addresses that
+# depend on the bytecode (deployments/deployments.json), and solc's metadata (part of the bytecode) embeds both.
+# Any change here, or to a pinned lib/ version, means a new deployment entry.
+solc_version = "0.8.30"
+evm_version = "osaka"
+via_ir = true
+optimizer = true
+optimizer_runs = 1000000
+gas_limit = 1000000000
+fs_permissions = [
+    { access = "read", path = "./test/fixtures" },
+    { access = "read", path = "./deployments" },
+    { access = "read", path = "./lib/lean-sphincs/evm/bytecode" },
+]
+
+# Listed in full, with auto-detection off, so the remappings (and with them every address) don't depend on which
+# nested submodules happen to be checked out or on libraries added later. The last four are the ones forge
+# auto-detected from OpenZeppelin's nested submodules when the first contracts were deployed. Nothing imports through
+# them, but solc's metadata records them: removing them would change the ECDSA validator's, the implementation's and
+# the factory's bytecode, and with it their addresses.
+auto_detect_remappings = false
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "account-abstraction/=lib/account-abstraction/contracts/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "lean-sphincs/=lib/lean-sphincs/evm/src/",
+    "ds-test/=lib/openzeppelin-contracts/lib/forge-std/lib/ds-test/src/",
+    "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+    "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+    "openzeppelin-contracts/=lib/openzeppelin-contracts/",
+]
+
+[lint]
+lint_on_build = false
